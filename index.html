@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Nay ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#ff4d6d,#ff8fab);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Corazón gigante */
+.heart-bg{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:450px;
+    opacity:0.08;
+    z-index:-1;
+}
+
+.letter{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:180px;
+    font-weight:bold;
+    color:white;
+    opacity:0.15;
+    z-index:-1;
+}
+
+header{
+    padding:40px 20px;
+}
+
+h1{
+    font-size:2.5rem;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(8px);
+    margin:20px;
+    padding:25px;
+    border-radius:20px;
+}
+
+button{
+    border:none;
+    padding:15px 25px;
+    margin:10px;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.yes{
+    background:#00d26a;
+    color:white;
+}
+
+.no{
+    background:#ff2d55;
+    color:white;
+    position:relative;
+}
+
+.reason{
+    text-align:left;
+    max-width:600px;
+    margin:auto;
+    line-height:2;
+}
+
+#future p{
+    margin:10px 0;
+}
+
+#surprise{
+    font-size:22px;
+    margin-top:15px;
+}
+
+footer{
+    margin-top:50px;
+    padding:30px;
+    font-size:24px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-bg">❤️</div>
+<div class="letter">N</div>
+
+<header>
+<h1>💖 ¿Por cuál quieres iniciar, mi vida? 💖</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>❤️ Opción 1 - Cuánto Te Amo</h2>
+<br>
+<h1>¿Cuánto te amo?</h1>
+<br>
+
+<button class="yes" onclick="loveMessage()">100%</button>
+<button class="no" id="noBtn">0%</button>
+
+<p id="loveResult"></p>
+</div>
+
+<div class="card">
+<h2>🥰 Opción 2 - ¿Por qué me gustas?</h2>
+
+<div class="reason">
+1. Porque tu sonrisa arregla mis días.<br>
+2. Porque contigo todo es más divertido.<br>
+3. Porque me haces sentir querido.<br>
+4. Porque eres hermosa por dentro y por fuera.<br>
+5. Porque siempre pienso en ti.<br>
+6. Porque tus mensajes alegran mi celular.<br>
+7. Porque adoro pasar tiempo contigo.<br>
+8. Porque me haces querer ser mejor.<br>
+9. Porque eres única.<br>
+10. Porque simplemente eres tú ❤️.
+</div>
+</div>
+
+<div class="card" id="future">
+<h2>🌙 Opción 3 - Nuestro Futuro</h2>
+<p>✈️ Viajar juntos</p>
+<p>🎬 Ver películas abrazados</p>
+<p>🧉 Tomar mates juntos</p>
+<p>⭐ Cumplir sueños juntos</p>
+<p>❤️ Crear miles de recuerdos</p>
+<br>
+<p><b>No sé qué traerá el futuro, pero espero que sea contigo.</b></p>
+</div>
+
+<div class="card">
+<h2>🎁 Opción 4 - Cofre de Sorpresas</h2>
+
+<button onclick="surprise()">Abrir Cofre</button>
+
+<p id="surprise"></p>
+</div>
+
+</div>
+
+<footer>
+💖 TE AMO MUCHO NAY 💖
+</footer>
+
+<script>
+
+function loveMessage(){
+    document.getElementById("loveResult").innerHTML =
+    "<h2>💖 Te amo mucho bb 💖</h2>";
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+const messages = [
+"❤️ Eres mi persona favorita",
+"🥰 Tu sonrisa es mi lugar feliz",
+"💖 Te elegiría una y mil veces",
+"🌹 Gracias por existir",
+"✨ Mi día mejora cuando hablo contigo",
+"💕 Eres lo mejor que me pasó",
+"❤️ Siempre pienso en ti"
+];
+
+function surprise(){
+    const random =
+    messages[Math.floor(Math.random()*messages.length)];
+
+    document.getElementById("surprise").innerText = random;
+}
+
+</script>
+
+</body>
+</html>
