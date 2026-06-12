@@ -1,111 +1,497 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para Nay ❤️</title>
+<title>Para Mi bebita nay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Sacramento&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --primary: #ff4d6d;
+    --primary-dark: #c9184a;
+    --secondary: #ff8fab;
+    --accent: #ffccd5;
+    --bg-gradient: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+    --card-bg: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 32px 0 rgba(235, 64, 112, 0.3);
+}
+
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
-body{
-    background: linear-gradient(135deg,#ff4d6d,#ff8fab);
-    color:white;
-    text-align:center;
-    overflow-x:hidden;
+body {
+    background: var(--bg-gradient);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
 }
 
-/* Corazón gigante */
-.heart-bg{
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    font-size:450px;
-    opacity:0.08;
-    z-index:-1;
+.heart-bg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28rem;
+    opacity: 0.05;
+    z-index: -2;
+    animation: pulseBg 4s ease-in-out infinite;
 }
 
-.letter{
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    font-size:180px;
-    font-weight:bold;
-    color:white;
-    opacity:0.15;
-    z-index:-1;
+@keyframes pulseBg {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.08); }
 }
 
-header{
-    padding:40px 20px;
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
 }
 
-h1{
-    font-size:2.5rem;
+.nav-menu {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.container{
-    max-width:900px;
-    margin:auto;
-    padding:20px;
+.nav-btn {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin: 2px;
 }
 
-.card{
-    background:rgba(255,255,255,0.15);
-    backdrop-filter:blur(8px);
-    margin:20px;
-    padding:25px;
-    border-radius:20px;
+.nav-btn:hover, .nav-btn.active {
+    background: white;
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);
 }
 
-button{
-    border:none;
-    padding:15px 25px;
-    margin:10px;
-    border-radius:15px;
-    cursor:pointer;
-    font-size:18px;
+header {
+    padding: 40px 20px 20px 20px;
 }
 
-.yes{
-    background:#00d26a;
-    color:white;
+h1.main-title {
+    font-family: 'Sacramento', cursive;
+    font-size: 4.5rem;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.15);
+    animation: floatTitle 3s ease-in-out infinite;
 }
 
-.no{
-    background:#ff2d55;
-    color:white;
-    position:relative;
+@keyframes floatTitle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
-.reason{
-    text-align:left;
-    max-width:600px;
-    margin:auto;
-    line-height:2;
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    position: relative;
 }
 
-#future p{
-    margin:10px 0;
+.card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 35px 25px;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    display: none; 
+    animation: fadeIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-#surprise{
-    font-size:22px;
-    margin-top:15px;
+.card.active-card {
+    display: block;
 }
 
-footer{
-    margin-top:50px;
-    padding:30px;
-    font-size:24px;
-    font-weight:bold;
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h2.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    padding-bottom: 10px;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    margin-top: 20px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+button.action-btn {
+    border: none;
+    padding: 15px 35px;
+    margin: 12px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+button.action-btn:active {
+    transform: scale(0.95);
+}
+
+.yes {
+    background: linear-gradient(45deg, #11998e, #38ef7d);
+    color: white;
+}
+
+.yes:hover {
+    box-shadow: 0 0 25px rgba(56, 239, 125, 0.6);
+    transform: translateY(-3px);
+}
+
+.no {
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    position: absolute;
+    left: calc(50% + 20px);
+    top: 50px;
+    transition: all 0.2s ease;
+}
+
+.yes-static {
+    position: absolute;
+    left: calc(50% - 140px);
+    top: 50px;
+}
+
+.reason-list {
+    text-align: left;
+    max-width: 550px;
+    margin: auto;
+    list-style: none;
+}
+
+.reason-list li {
+    background: rgba(255, 255, 255, 0.1);
+    margin: 10px 0;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent);
+    transition: transform 0.2s;
+}
+
+.reason-list li:hover {
+    transform: translateX(10px) scale(1.02);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.quest-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.progress-section {
+    background: rgba(0, 0, 0, 0.15);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.progress-bar-bg {
+    background: rgba(255, 255, 255, 0.2);
+    height: 25px;
+    width: 100%;
+    border-radius: 20px;
+    margin-top: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #ff8fab, #ff4d6d);
+    height: 100%;
+    width: 0%; 
+    border-radius: 20px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+}
+
+.quest-item {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.quest-info h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.quest-info p {
+    font-size: 0.85rem;
+    color: var(--accent);
+}
+
+.quest-btn {
+    background: white;
+    color: var(--primary);
+    border: none;
+    padding: 8px 15px;
+    font-weight: bold;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s, background 0.2s;
+    white-space: nowrap;
+}
+
+.quest-btn:hover {
+    transform: scale(1.05);
+    background: var(--accent);
+}
+
+.quest-item.completed {
+    opacity: 0.5;
+    border-color: rgba(56, 239, 125, 0.4);
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.quest-item.completed .quest-info h3 {
+    text-decoration: line-through;
+}
+
+.quest-btn.done-btn {
+    background: #38ef7d !important;
+    color: white !important;
+    cursor: default;
+    transform: none !important;
+}
+
+#unlockReward {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 15px;
+    border: 2px dashed white;
+    display: none;
+    animation: popIn 0.4s ease forwards;
+}
+
+.coupon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.coupon {
+    background: white;
+    color: #333;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px dashed var(--primary);
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.coupon h3 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.coupon p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.coupon-valid {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    background: var(--accent);
+    color: var(--primary-dark);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+#surprise {
+    font-size: 24px;
+    margin-top: 20px;
+    font-weight: bold;
+    min-height: 36px;
+    animation: popIn 0.3s ease;
+    text-shadow: 1px 2px 4px rgba(0,0,0,0.1);
+}
+
+.os-badge {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #38ef7d;
+    padding: 10px 15px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1000;
+    border: 1px solid #38ef7d;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.os-badge:hover {
+    transform: scale(1.05);
+    background: #38ef7d;
+    color: black;
+    box-shadow: 0 0 15px rgba(56, 239, 125, 0.6);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-box {
+    background: #1e1e1e;
+    color: #f8f8f2;
+    width: 100%;
+    max-width: 650px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: popIn 0.3s ease;
+}
+
+.modal-header {
+    background: #2d2d2d;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+.modal-header h3 {
+    font-size: 1rem;
+    font-family: 'Fira Code', monospace;
+    color: #38ef7d;
+}
+
+.close-modal {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.close-modal:hover { color: white; }
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: #bbb;
+}
+
+.code-container {
+    background: #000;
+    padding: 15px;
+    border-radius: 8px;
+    max-height: 250px;
+    overflow-y: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    white-space: pre;
+    color: #ff8fab;
+    border: 1px solid #222;
+}
+
+.copy-btn {
+    background: #38ef7d;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    width: 100%;
+    transition: background 0.2s;
+}
+.copy-btn:hover { background: #2cbc63; }
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+footer {
+    margin-top: 40px;
+    padding: 30px;
+    font-size: 26px;
+    font-weight: bold;
+    font-family: 'Sacramento', cursive;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 </style>
 </head>
@@ -113,104 +499,275 @@ footer{
 <body>
 
 <div class="heart-bg">❤️</div>
-<div class="letter">N</div>
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<div class="os-badge" onclick="toggleModal(true)">
+    <span>🔓</span> Open Source
+</div>
+
+<div class="modal-overlay" id="codeModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>📂 source_code.html</h3>
+            <button class="close-modal" onclick="toggleModal(false)">×</button>
+        </div>
+        <div class="modal-body">
+            <p>¡Este proyecto es 100% libre y gratuito! Podés copiar todo el código de acá abajo para regalárselo también a tu novia. 🚀</p>
+            <div class="code-container" id="codeSnippet">Cargando código...</div>
+            <button class="copy-btn" onclick="copyCode()">📋 Copiar Código Completo</button>
+        </div>
+    </div>
+</div>
+
+<nav class="nav-menu">
+    <button class="nav-btn active" onclick="switchTab(0)">❤️ ¿Cuánto?</button>
+    <button class="nav-btn" onclick="switchTab(1)">🥰 ¿Por qué tú?</button>
+    <button class="nav-btn" onclick="switchTab(2)">⚔️ Quests de Amor</button>
+    <button class="nav-btn" onclick="switchTab(3)">🎫 Vales de Amor</button>
+    <button class="nav-btn" onclick="switchTab(4)">🎁 Sorpresa</button>
+</nav>
 
 <header>
-<h1>💖 ¿Por cuál quieres iniciar, mi vida? 💖</h1>
+    <h1 class="main-title">Para Nay, con amor</h1>
 </header>
 
 <div class="container">
 
-<div class="card">
-<h2>❤️ Opción 1 - Cuánto Te Amo</h2>
-<br>
-<h1>¿Cuánto te amo?</h1>
-<br>
+    <div class="card active-card" id="card-0">
+        <h2 class="section-title">¿Cuánto te amo?</h2>
+        <p style="font-size: 1.1rem;">Intenta decir que no, a ver si puedes... 😜</p>
+        
+        <div class="game-area" id="gameArea">
+            <button class="action-btn yes yes-static" onclick="loveMessage()">100%</button>
+            <button class="action-btn no" id="noBtn">0%</button>
+        </div>
+        
+        <p id="loveResult" style="margin-top: 20px; font-weight: 600; min-height: 40px;"></p>
+    </div>
 
-<button class="yes" onclick="loveMessage()">100%</button>
-<button class="no" id="noBtn">0%</button>
+    <div class="card" id="card-1">
+        <h2 class="section-title">¿Por qué me gustas tanto?</h2>
+        <ul class="reason-list">
+            <li>✨ Porque tu sonrisa arregla instantáneamente mis días.</li>
+            <li>✨ Porque contigo cualquier plan se vuelve el mejor del mundo.</li>
+            <li>✨ Porque me haces sentir la persona más querida y feliz.</li>
+            <li>✨ Porque eres hermosa, tanto por dentro como por fuera.</li>
+            <li>✨ Porque eres mi primer y último pensamiento del día.</li>
+            <li>✨ Porque ver un mensaje tuyo alegra por completo mi pantalla.</li>
+            <li>✨ Porque adoro cada segundo que paso a tu lado.</li>
+            <li>✨ Porque me inspiras y me haces querer ser una mejor versión de mí.</li>
+            <li>✨ Porque eres auténtica, mágica y completamente única.</li>
+            <li>✨ Porque simplemente eres tú, tal como eres ❤️.</li>
+        </ul>
+    </div>
 
-<p id="loveResult"></p>
-</div>
+    <div class="card" id="card-2">
+        <h2 class="section-title">⚔️ Panel de Quests Diarias ⚔️</h2>
+        <p style="margin-bottom: 20px;">¡Completa tus misiones para desbloquear tu recompensa especial!</p>
+        
+        <div class="quest-container">
+            <div class="progress-section">
+                <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                    <span>Progreso Total</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+            </div>
 
-<div class="card">
-<h2>🥰 Opción 2 - ¿Por qué me gustas?</h2>
+            <div class="quest-item" id="quest1">
+                <div class="quest-info">
+                    <h3>Quest #1: Una sonrisa real</h3>
+                    <p>Recompensa: +25% de Amor</p>
+                </div>
+                <button class="quest-btn" onclick="completeQuest('quest1', 25)">Completar</button>
+            </div>
 
-<div class="reason">
-1. Porque tu sonrisa arregla mis días.<br>
-2. Porque contigo todo es más divertido.<br>
-3. Porque me haces sentir querido.<br>
-4. Porque eres hermosa por dentro y por fuera.<br>
-5. Porque siempre pienso en ti.<br>
-6. Porque tus mensajes alegran mi celular.<br>
-7. Porque adoro pasar tiempo contigo.<br>
-8. Porque me haces querer ser mejor.<br>
-9. Porque eres única.<br>
-10. Porque simplemente eres tú ❤️.
-</div>
-</div>
+            <div class="quest-item" id="quest2">
+                <div class="quest-info">
+                    <h3>Quest #2: Mandarme un mensaje tierno</h3>
+                    <p>Recompensa: +25% de Amor</p>
+                </div>
+                <button class="quest-btn" onclick="completeQuest('quest2', 25)">Completar</button>
+            </div>
 
-<div class="card" id="future">
-<h2>🌙 Opción 3 - Nuestro Futuro</h2>
-<p>✈️ Viajar juntos</p>
-<p>🎬 Ver películas abrazados</p>
-<p>🧉 Tomar mates juntos</p>
-<p>⭐ Cumplir sueños juntos</p>
-<p>❤️ Crear miles de recuerdos</p>
-<br>
-<p><b>No sé qué traerá el futuro, pero espero que sea contigo.</b></p>
-</div>
+            <div class="quest-item" id="quest3">
+                <div class="quest-info">
+                    <h3>Quest #3: Recordar que eres hermosa</h3>
+                    <p>Recompensa: +25% de Amor</p>
+                </div>
+                <button class="quest-btn" onclick="completeQuest('quest3', 25)">Completar</button>
+            </div>
 
-<div class="card">
-<h2>🎁 Opción 4 - Cofre de Sorpresas</h2>
+            <div class="quest-item" id="quest4">
+                <div class="quest-info">
+                    <h3>Quest #4: Dejarte mimar hoy</h3>
+                    <p>Recompensa: +25% de Amor</p>
+                </div>
+                <button class="quest-btn" onclick="completeQuest('quest4', 25)">Completar</button>
+            </div>
 
-<button onclick="surprise()">Abrir Cofre</button>
+            <div id="unlockReward">
+                <h3 style="color: #fff; font-size: 1.4rem; margin-bottom: 5px;">🏆 ¡LOGRO DESBLOQUEADO! 🏆</h3>
+                <p style="font-weight: 600;">Has completado todas tus quests. Tu recompensa es un pase libre para pedirme lo que quieras hoy mismo. ¡Te amo infinitamente! 💖</p>
+            </div>
+        </div>
+    </div>
 
-<p id="surprise"></p>
-</div>
+    <div class="card" id="card-3">
+        <h2 class="section-title">Vales de Amor Exclusivos 🎫</h2>
+        <p>¡Válidos para cuando los quieras canjear conmigo! (Costo total: $0)</p>
+        <div class="coupon-grid">
+            <div class="coupon">
+                <h3>Abrazo Gigante 🤗</h3>
+                <p>Válido para un abrazo de esos que te reinician la vida y duran minutos enteros.</p>
+                <span class="coupon-valid">USO ILIMITADO</span>
+            </div>
+            <div class="coupon">
+                <h3>Besitos en el Culo 🍑🔥</h3>
+                <p>El vale más cheto de todos. Un mimo premium y exclusivo para consentirte al 100%.</p>
+                <span class="coupon-valid">CANJE ULTRA VIP</span>
+            </div>
+            <div class="coupon">
+                <h3>Tener la Razón Absoluta ⚖️</h3>
+                <p>Si estamos discutiendo por algo bobo, tiras este vale y ganas automáticamente.</p>
+                <span class="coupon-valid">VÁLIDO 1 CANJE</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" id="card-4">
+        <h2 class="section-title">Cofre de Sorpresas</h2>
+        <p style="margin-bottom: 20px;">Cada vez que lo abras, habrá un mensaje tierno para ti:</p>
+        <button class="action-btn yes" onclick="surprise()">Abrir Cofre 🎁</button>
+        <p id="surprise"></p>
+    </div>
 
 </div>
 
 <footer>
-💖 TE AMO MUCHO NAY 💖
+    💖 Te amo infinitamente, Nay 💖
 </footer>
 
 <script>
+function switchTab(index) {
+    const cards = document.querySelectorAll('.card');
+    const buttons = document.querySelectorAll('.nav-btn');
+    
+    cards.forEach((card, i) => {
+        if(i === index) { card.classList.add('active-card'); } 
+        else { card.classList.remove('active-card'); }
+    });
+    buttons.forEach((btn, i) => {
+        if(i === index) { btn.classList.add('active'); } 
+        else { btn.classList.remove('active'); }
+    });
+}
 
 function loveMessage(){
     document.getElementById("loveResult").innerHTML =
-    "<h2>💖 Te amo mucho bb 💖</h2>";
+    "<h2 style='animation: popIn 0.4s ease; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5);'>💖 ¡Sabía que elegirías bien! Te amo con todo mi corazón, bb 💖</h2>";
+}
+
+let currentProgress = 0;
+function completeQuest(questId, value) {
+    const questItem = document.getElementById(questId);
+    const btn = questItem.querySelector('.quest-btn');
+    
+    if(!questItem.classList.contains('completed')) {
+        questItem.classList.add('completed');
+        btn.innerText = "✓ Hecho";
+        btn.classList.add('done-btn');
+        btn.disabled = true;
+        
+        currentProgress += value;
+        if(currentProgress > 100) currentProgress = 100;
+        
+        document.getElementById('progressBar').style.width = currentProgress + '%';
+        document.getElementById('progressText').innerText = currentProgress + '%';
+        
+        if(currentProgress === 100) {
+            document.getElementById('unlockReward').style.display = 'block';
+        }
+    }
 }
 
 const noBtn = document.getElementById("noBtn");
+const gameArea = document.getElementById("gameArea");
 
 noBtn.addEventListener("mouseover", () => {
+    const areaWidth = gameArea.clientWidth;
+    const areaHeight = gameArea.clientHeight;
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
 
-    const x = Math.random() * (window.innerWidth - 150);
-    const y = Math.random() * (window.innerHeight - 100);
+    const maxX = areaWidth - btnWidth;
+    const maxY = areaHeight - btnHeight;
 
-    noBtn.style.position = "fixed";
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
 });
 
 const messages = [
-"❤️ Eres mi persona favorita",
-"🥰 Tu sonrisa es mi lugar feliz",
-"💖 Te elegiría una y mil veces",
-"🌹 Gracias por existir",
-"✨ Mi día mejora cuando hablo contigo",
-"💕 Eres lo mejor que me pasó",
-"❤️ Siempre pienso en ti"
+    "❤️ Eres, y siempre serás, mi persona favorita.",
+    "🥰 Tu sonrisa es el rincón más feliz de mi mundo.",
+    "💖 Te elegiría a ti una y mil veces más.",
+    "🌹 Gracias por cruzarte en mi vida.",
+    "✨ Todo es un poquito más brillante cuando hablo contigo.",
+    "💕 Eres lo más bonito que me ha pasado.",
+    "❤️ Estás en cada uno de mis pensamientos."
 ];
 
 function surprise(){
-    const random =
-    messages[Math.floor(Math.random()*messages.length)];
-
-    document.getElementById("surprise").innerText = random;
+    const surpriseElement = document.getElementById("surprise");
+    const random = messages[Math.floor(Math.random() * messages.length)];
+    surpriseElement.style.animation = 'none';
+    surpriseElement.offsetHeight; 
+    surpriseElement.style.animation = 'popIn 0.4s ease';
+    surpriseElement.innerText = random;
 }
 
+function createHeart() {
+    const container = document.getElementById('heartsContainer');
+    if (!container) return;
+    const heart = document.createElement('div');
+    heart.innerHTML = '❤️';
+    heart.style.position = 'absolute';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = '105vh';
+    heart.style.fontSize = Math.random() * (24 - 12) + 12 + 'px';
+    heart.style.opacity = Math.random() * (0.6 - 0.2) + 0.2;
+    heart.style.transition = 'transform ' + (Math.random() * (7 - 4) + 4) + 's linear';
+    container.appendChild(heart);
+    setTimeout(() => {
+        heart.style.transform = `translateY(-115vh) rotate(${Math.random() * 360}deg)`;
+    }, 50);
+    setTimeout(() => { heart.remove(); }, 7000);
+}
+setInterval(createHeart, 450);
+
+function toggleModal(show) {
+    const modal = document.getElementById('codeModal');
+    if(show) {
+        document.getElementById('codeSnippet').innerText = document.documentElement.outerHTML;
+        modal.style.display = 'flex';
+    } else {
+        modal.style.display = 'none';
+    }
+}
+
+function copyCode() {
+    const codeText = document.documentElement.outerHTML;
+    navigator.clipboard.writeText(codeText).then(() => {
+        alert("¡Código copiado al portapapeles con éxito! 🚀");
+    }).catch(err => {
+        alert("No se pudo copiar automáticamente, selecciona el texto manualmente.");
+    });
+}
 </script>
 
 </body>
